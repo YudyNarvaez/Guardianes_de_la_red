@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guardianes de la Red — Objeto Virtual de Aprendizaje (OVA)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="ova-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-logo-badge">
+          <img src="Logo.jpeg" alt="Logo Guardianes de la Red - Universidad de Cundinamarca" />
+        </div>
+        <div class="brand-titles">
+          <h1>GUARDIANES DE LA RED — OVA</h1>
+          <p>Universidad de Cundinamarca • Facultad de Ingeniería • Semillero de Investigación IDCI</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button class="pill-btn btn-voice" id="btnToggleVoice" type="button" onclick="toggleVoice()">
+          Voz Activa
+        </button>
+        <button class="pill-btn btn-motion" id="btnToggleMotion" type="button" onclick="toggleMotion()">
+          Animación Normal
+        </button>
+        <button class="pill-btn btn-teacher" type="button" onclick="document.getElementById('resultsPanel').scrollIntoView({behavior:'smooth'})">
+          Resultados y Excel
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ova-container">
+    <!-- Perfil del estudiante -->
+    <section class="student-bar" aria-label="Perfil del estudiante">
+      <div class="student-fields">
+        <div class="field-group">
+          <label for="studentAlias">Nombre o Alias del Niño/a</label>
+          <input type="text" id="studentAlias" placeholder="Ej. Guardián 01" value="Guardián 01" />
+        </div>
+        <div class="field-group">
+          <label for="supportLevel">Tipo de Apoyo (DUA)</label>
+          <select id="supportLevel">
+            <option value="Autónomo">Apoyo Bajo / Autónomo</option>
+            <option value="Apoyo Visual">Apoyo Visual / Pictogramas</option>
+            <option value="Acompañamiento Docente">Acompañamiento Docente / Terapeuta</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="sessionContext">Entorno</label>
+          <select id="sessionContext">
+            <option value="Fundación / Aula">Fundación / Aula</option>
+            <option value="Hogar">Hogar</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="progress-summary">
+        <div class="stars-badge" id="starsCounter">⭐ 0 Estrellas</div>
+        <div class="stars-badge" id="actionsCounter">📝 0 Registros</div>
+      </div>
+    </section>
+
+    <!-- Navegación por Módulos -->
+    <nav class="module-nav" aria-label="Módulos del Objeto Virtual de Aprendizaje">
+      <button class="mod-card-btn active" id="tab-clasificador" type="button" onclick="switchModule('clasificador')">
+        <span class="mod-tag">Módulo 1 • Privacidad</span>
+        <span class="mod-title">🧳 El Clasificador de Secretos</span>
+        <span class="mod-desc">Separa lo que se comparte de tus tesoros privados.</span>
+      </button>
+
+      <button class="mod-card-btn" id="tab-candado" type="button" onclick="switchModule('candado')">
+        <span class="mod-tag">Módulo 2 • Contraseñas</span>
+        <span class="mod-title">🔐 El Guardián del Candado</span>
+        <span class="mod-desc">Crea una clave secreta segura con símbolos.</span>
+      </button>
+
+      <button class="mod-card-btn" id="tab-detector" type="button" onclick="switchModule('detector')">
+        <span class="mod-tag">Módulo 3 • Alertas y Trampas</span>
+        <span class="mod-title">🛡️ El Detector de Trampas</span>
+        <span class="mod-desc">Para, no toques y pide ayuda ante mensajes raros.</span>
+      </button>
+    </nav>
+
+    <!-- Escenario del Búho Guardián (Mascota) -->
+    <section class="owl-stage" aria-live="polite">
+      <div class="owl-avatar-box" id="owlBox">
+        <img src="Mascota.jpeg" alt="Búho Guardián - Mascota Oficial" />
+      </div>
+      <div class="owl-speech">
+        <span class="owl-badge">🦉 BÚHO GUARDIÁN • GUÍA INTERACTIVA</span>
+        <p class="owl-message" id="owlMessage">
+          ¡Hola! Soy el Búho Guardián. Vamos a cuidar nuestros datos con calma y sin prisas.
+        </p>
+        <p class="owl-sub" id="owlSub">
+          Toca una opción grande o presiona el botón del Escudo de Ayuda cuando tengas dudas.
+        </p>
+      </div>
+      <button class="shield-help-btn" type="button" onclick="triggerHelpShield()">
+        <span style="font-size:1.7rem;">🛡️</span>
+        <span>PEDIR AYUDA</span>
+        <span style="font-size:0.74rem;font-weight:700;">Adulto de Confianza</span>
+      </button>
+    </section>
+
+    <!-- Área dinámica del Minijuego -->
+    <section class="workspace-card" id="workspaceArea">
+      <!-- Se carga dinámicamente mediante JS -->
+    </section>
+
+    <!-- Panel de Resultados y Exportación en Excel -->
+    <section class="results-card" id="resultsPanel">
+      <div class="results-top">
+        <div>
+          <h3>📊 Registro de Desempeño y Descarga en Excel</h3>
+          <p style="color:var(--text-muted);font-size:0.92rem;">
+            Cada decisión queda registrada para docentes, terapeutas o cuidadores y puede exportarse a Excel (.xls).
+          </p>
+        </div>
+        <div class="action-row">
+          <button class="btn-excel" type="button" onclick="exportToExcel()">
+            📥 Descargar Resultados (.xls)
+          </button>
+          <button class="btn-secondary" type="button" onclick="clearRecords()">
+            🗑️ Limpiar Registro
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Estudiante</th>
+              <th>Módulo</th>
+              <th>Situación / Reto</th>
+              <th>Acción Elegida</th>
+              <th>Resultado</th>
+              <th>Estrellas</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody">
+            <tr>
+              <td colspan="7" style="text-align:center;color:var(--text-muted);padding:18px;">
+                Aún no hay registros en esta sesión. ¡Completa una actividad para comenzar!
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ova-footer">
+    Guardianes de la Red — Objeto Virtual de Aprendizaje (OVA) • Universidad de Cundinamarca • Facultad de Ingeniería • Semillero IDCI
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
